@@ -509,12 +509,16 @@ class CMTT_Free {
 	}
 	
 	private static function cmtt_turkish_regex($term) {
-		return strtr($term, array(
-			'İ' => '[İi]',
-			'i' => '[İi]',
-			'I' => '[Iı]',
-			'ı' => '[Iı]',
-		));
+		$locale = determine_locale();
+		if ( 0 === strpos( $locale, 'tr' ) || 0 === strpos( $locale, 'az' ) ) {
+			return strtr($term, array(
+				'İ' => '[İi]',
+				'i' => '[İi]',
+				'I' => '[Iı]',
+				'ı' => '[Iı]',
+			));
+		}
+		return $term;
 	}
 
 	public static function cmtt_glossary_parse( $content, $force = false ) {
@@ -1312,11 +1316,14 @@ class CMTT_Free {
 	}
 	
 	private static function normalizeTurkishLower($text) {
-		$text = str_replace(
-			array('I', 'İ'),
-			array('ı', 'i'),
-			$text
-		);
+		$locale = determine_locale();
+		if ( 0 === strpos( $locale, 'tr' ) || 0 === strpos( $locale, 'az' ) ) {
+			$text = str_replace(
+				array('I', 'İ'),
+				array('ı', 'i'),
+				$text
+			);
+		}
 		return mb_strtolower($text, 'UTF-8');
 	}
 

@@ -1304,11 +1304,14 @@ class CMTT_Glossary_Index {
 	}
 	
 	private static function normalizeTurkishLower($text) {
-		$text = str_replace(
-			array('I', 'İ'),
-			array('ı', 'i'),
-			$text
-		);
+		$locale = determine_locale();
+		if ( 0 === strpos( $locale, 'tr' ) || 0 === strpos( $locale, 'az' ) ) {
+			$text = str_replace(
+				array('I', 'İ'),
+				array('ı', 'i'),
+				$text
+			);
+		}
 		return mb_strtolower($text, 'UTF-8');
 	}
 	

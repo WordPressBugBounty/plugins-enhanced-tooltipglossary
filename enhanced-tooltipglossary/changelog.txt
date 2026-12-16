@@ -1,5 +1,8 @@
 CM Tooltip Glossary - Release History
 
+= 4.5.8 =
+* Fixed: Resolved case-insensitive glossary term matching and alphabetical index issues caused by Turkish character conversion on non-Turkish websites. Turkish-specific character handling is now applied only to Turkish and Azerbaijani locales.
+
 = 4.5.7 =
 Release Date: 11 Oct 2026
 * Security: Added manage_options capability checks to package registration, deregistration, and skip-registration AJAX handlers.

@@ -1,5 +1,10 @@
 CM Tooltip Glossary - Release History
 
+= 4.5.9 =
+* Security Fix: Fixed an authorization issue in the custom tooltip shortcode that could expose private posts, draft content, and password-protected posts to users without the required permissions. The shortcode now checks the current user's access permissions before displaying post content.
+* Fixed an issue where Gutenberg block comments (e.g., <!-- wp:paragraph -->) were displayed in tooltip content.
+* Improved tooltip content rendering by removing unnecessary Gutenberg block markup.
+
 = 4.5.8 =
 * Fixed: Resolved case-insensitive glossary term matching and alphabetical index issues caused by Turkish character conversion on non-Turkish websites. Turkish-specific character handling is now applied only to Turkish and Azerbaijani locales.
 

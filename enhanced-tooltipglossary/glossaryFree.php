@@ -4065,7 +4065,7 @@ class CMTT_Free {
 				$new_columns[ $key ] = $val;
 			}
 		}
-		$new_columns['cmtt_meta'] = 'Meta values';
+		$new_columns['cmtt_meta'] = 'Meta Values';
 
 		return $new_columns;
 	}
@@ -4321,11 +4321,22 @@ class CMTT_Free {
 		$wrappedContent = '';
 		if ( ! empty( $atts['term_id'] ) ) {
 			$glossary_item = get_post( $atts['term_id'] );
-			if ( ! empty( $glossary_item ) ) {
+			if ( ! empty( $glossary_item ) && ( is_post_publicly_viewable( $glossary_item ) || current_user_can( 'read_post', $glossary_item->ID ) ) && ! post_password_required( $glossary_item ) ) {
 				if ( $atts['type'] == 'text' ) {
 					remove_all_filters( 'cmtt_tooltip_content_add' );
 				}
 				$wrappedContent = self::getTooltipContent( $glossary_item );
+				
+				// Remove Gutenberg block comments.
+				$wrappedContent = preg_replace(
+					'/<!--\s*\/?wp:[\s\S]*?-->/',
+					'',
+					$wrappedContent
+				);
+
+				// Decode HTML entities if the content is encoded.
+				$wrappedContent = html_entity_decode( $wrappedContent, ENT_QUOTES, get_bloginfo( 'charset' ) );
+
 			}
 		}
         

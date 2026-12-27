@@ -4,8 +4,8 @@ Contributors: CreativeMindsSolutions
 Donate link: https://www.cminds.com/wordpress-plugins-library/tooltipglossary/
 Tags: glossary, vocabulary, dictionary, tooltip, lexicon
 Requires at least: 5.4.0
-Tested up to: 7.0
-Stable tag: 4.5.8
+Tested up to: 7.2
+Stable tag: 4.5.9
 Requires PHP: 5.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -370,6 +370,11 @@ Yes. The free version includes a guided Setup Wizard to help you quickly configu
 12. Glossary Wizard Example - Sample step from the glossary setup process for new installations
 
 == Changelog ==
+
+= 4.5.9 =
+* Security Fix: Fixed an authorization issue in the custom tooltip shortcode that could expose private posts, draft content, and password-protected posts to users without the required permissions. The shortcode now checks the current user's access permissions before displaying post content.
+* Fixed an issue where Gutenberg block comments (e.g., <!-- wp:paragraph -->) were displayed in tooltip content.
+* Improved tooltip content rendering by removing unnecessary Gutenberg block markup.
 
 = 4.5.8 =
 * Fixed: Resolved case-insensitive glossary term matching and alphabetical index issues caused by Turkish character conversion on non-Turkish websites. Turkish-specific character handling is now applied only to Turkish and Azerbaijani locales.

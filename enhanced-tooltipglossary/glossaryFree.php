@@ -4321,7 +4321,13 @@ class CMTT_Free {
 		$wrappedContent = '';
 		if ( ! empty( $atts['term_id'] ) ) {
 			$glossary_item = get_post( $atts['term_id'] );
-			if ( ! empty( $glossary_item ) && ( is_post_publicly_viewable( $glossary_item ) || current_user_can( 'read_post', $glossary_item->ID ) ) && ! post_password_required( $glossary_item ) ) {
+			
+			$is_term = ! empty( $glossary_item )
+				&& 'glossary' === $glossary_item->post_type
+				&& 'publish' === $glossary_item->post_status;
+			
+			if ( ! empty( $glossary_item ) && ( $is_term || is_post_publicly_viewable( $glossary_item ) || current_user_can( 'edit_post', $glossary_item->ID ) ) && ! post_password_required( $glossary_item ) ) {
+	
 				if ( $atts['type'] == 'text' ) {
 					remove_all_filters( 'cmtt_tooltip_content_add' );
 				}
@@ -4371,6 +4377,14 @@ class CMTT_Free {
 				$readless  = '<span class="cm-show-less">' . __( 'Read less', 'cm-tooltip-glossary' ) . '</span>';
 				$hideStyle = 'style="display:none"';
 			}
+			
+			$allowedTags           = wp_kses_allowed_html( 'post' );
+			$allowedTags['source'] = array(
+				'src'  => true,
+				'type' => true,
+			);
+
+			$wrappedContent = wp_kses( $wrappedContent, $allowedTags );
 
 			$tooltip = sprintf( '%s<div class="cm-tooltip-more-content" %s>%s %s</div>',
 				$readmore,

@@ -1,5 +1,12 @@
 CM Tooltip Glossary - Release History
 
+= 4.6.0 =
+* Fixed an XSS vulnerability that could allow contributors to execute malicious scripts through tooltip content.
+* Improved tooltip content sanitization to prevent unsafe HTML execution.
+* Fixed tooltip access permissions to prevent unauthorized access to post revisions and non-public content.
+* Fixed an issue where published glossary terms displayed placeholder text when glossary term pages were disabled.
+* Improved compatibility and security when rendering tooltip content.
+
 = 4.5.9 =
 * Security Fix: Fixed an authorization issue in the custom tooltip shortcode that could expose private posts, draft content, and password-protected posts to users without the required permissions. The shortcode now checks the current user's access permissions before displaying post content.
 * Fixed an issue where Gutenberg block comments (e.g., <!-- wp:paragraph -->) were displayed in tooltip content.

@@ -976,7 +976,7 @@ CM_Tooltip.glossaryTip = null;
 
                     tooltipContentMaybeHash = $( this ).data( 'cmtooltip' );
                     if ( typeof window.cmtt_data.cmtooltip_definitions !== 'undefined' && typeof window.cmtt_data.cmtooltip_definitions[tooltipContentMaybeHash] !== 'undefined' ) {
-                        tooltipContent = jQuery( '<div>' + window.cmtt_data.cmtooltip_definitions[tooltipContentMaybeHash] + '</div>' ).html();
+						tooltipContent = jQuery( '<div>' + DOMPurify.sanitize( window.cmtt_data.cmtooltip_definitions[tooltipContentMaybeHash] ) + '</div>' ).html();
                         $( this ).data( 'cmtooltip', tooltipContent );
                     } else {
                         /*
